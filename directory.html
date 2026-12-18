@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni Directory | AlumnusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Primary Navigation -->
+  <nav class="main-navbar">
+    <a href="index.html" class="brand-wrapper">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-info">
+        <span class="brand-name">AlumnusHub</span>
+        <span class="brand-tagline">University Alumni & Mentorship Network</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link ">Home</a></li>
+      <li><a href="events.html" class="nav-link ">Events</a></li>
+      <li><a href="mentorship.html" class="nav-link ">Mentorship</a></li>
+      <li><a href="directory.html" class="nav-link active">Alumni Directory</a></li>
+      <li><a href="jobs.html" class="nav-link ">Job Referrals</a></li>
+      <li><a href="donation.html" class="nav-link ">Donate</a></li>
+      <li><a href="about.html" class="nav-link ">About</a></li>
+    </ul>
+
+    <div id="nav-user-actions" class="user-profile-menu"></div>
+  </nav>
+  
+
+  <div class="container section">
+    <div class="section-header-center">
+      <h1 class="section-title">Searchable Alumni Directory</h1>
+    </div>
+
+    <!-- Search Controls -->
+    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 30px; display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 14px; align-items: end;">
+      <div>
+        <label class="form-label">Search Name, Role, or Company</label>
+        <input type="text" id="dir-search-input" class="form-control" placeholder="Search e.g. Google, Law, IAS, Tata, Surgeon, ML..." oninput="dirSearchQuery = this.value; renderAlumniDirectory();">
+      </div>
+      <div>
+        <label class="form-label">Graduation Batch</label>
+        <select id="dir-batch-select" class="form-select" onchange="dirBatchFilter = this.value; renderAlumniDirectory();">
+          <option value="All">All Batches</option>
+          <option value="2022">Batch 2022</option>
+          <option value="2021">Batch 2021</option>
+          <option value="2020">Batch 2020</option>
+          <option value="2019">Batch 2019</option>
+          <option value="2018">Batch 2018</option>
+          <option value="2017">Batch 2017</option>
+          <option value="2016">Batch 2016</option>
+          <option value="2015">Batch 2015</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Degree / Stream</label>
+        <select id="dir-dept-select" class="form-select" onchange="dirDeptFilter = this.value; renderAlumniDirectory();">
+          <option value="All">All Streams</option>
+          <option value="B.Tech">B.Tech (Engineering)</option>
+          <option value="BCA">BCA / Computing</option>
+          <option value="MCA">MCA</option>
+          <option value="MBA">MBA / Management</option>
+          <option value="B.Sc">B.Sc / Science</option>
+          <option value="Law">Law (LL.B / LL.M)</option>
+          <option value="Civil">Civil Services / Arts</option>
+          <option value="Medicine">Medicine & Healthcare</option>
+          <option value="Commerce">Commerce / B.Com</option>
+          <option value="Media">Media & Journalism</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Industry Domain</label>
+        <select id="dir-domain-select" class="form-select" onchange="dirDomainFilter = this.value; renderAlumniDirectory();">
+          <option value="All">All Disciplines</option>
+          <option value="Artificial Intelligence">AI & Machine Learning</option>
+          <option value="Cloud">Cloud & DevOps</option>
+          <option value="Web">Full Stack Web Dev</option>
+          <option value="Product">Product & Strategy</option>
+          <option value="Data">Data Analytics</option>
+          <option value="Security">Cyber Security</option>
+          <option value="Law">Law & Judiciary</option>
+          <option value="Civil Services">Civil Services (IAS/Govt)</option>
+          <option value="Healthcare">Healthcare & Medicine</option>
+          <option value="Banking">Banking & Investment</option>
+          <option value="Media">Journalism & Media</option>
+          <option value="Entrepreneurship">Startups & Venture</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card-grid" id="directory-grid"></div>
+  </div>
+
+  
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>AlumnusHub</h3>
+          <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 14px;">
+            A centralized, intelligent alumni engagement platform connecting students, alumni, and institutions for mentorship, event participation, career growth, and institutional development across B.Tech, BCA, B.Sc, MCA, MBA, and M.Tech programs.
+          </p>
+          <p style="font-size: 0.82rem; color: #bcaaa4;">
+            University Alumni Association • University of Allahabad
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="mentorship.html">Find a Mentor</a></li>
+            <li><a href="directory.html">Alumni Network</a></li>
+            <li><a href="donation.html">Support Alma Mater</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html?role=student">Student Portal</a></li>
+            <li><a href="login.html?role=alumni">Alumni Portal</a></li>
+            <li><a href="login.html?role=admin">Admin Control</a></li>
+            <li><a href="about.html">About Network</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institution</h4>
+          <p style="font-size: 0.88rem; line-height: 1.6; color: #d7ccc8; margin-bottom: 8px;">
+            Alumni Relations & Career Guidance Cell<br>
+            University of Allahabad, Prayagraj, UP<br>
+            Email: alumnushub@alumnus.edu
+          </p>
+          <span style="display: inline-block; font-size: 0.76rem; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 4px;">
+            Official Alumni Network
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 AlumnusHub. All rights reserved. University Alumni Association.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Common Auth Guard Modal -->
+  <div id="auth-guard-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">🔒 Authentication Required</h3>
+        <button class="modal-close-btn" onclick="closeModal('auth-guard-modal')">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 30px;">
+        <div style="font-size: 3rem; margin-bottom: 12px;">🛡️</div>
+        <h3 id="guard-event-title" style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.3rem;">Confidential Event Disclosure</h3>
+        <p id="guard-event-speaker" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;"></p>
+        <div style="background: var(--bg-cream); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; margin-bottom: 20px; font-size: 0.9rem; text-align: left; line-height: 1.5;">
+          <strong>Notice:</strong> To protect confidential meeting links, view the complete minute-by-minute agenda, access speaker contact info, and reserve an RSVP seat, you must be logged in as a student, alumnus, or faculty member.
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <a href="login.html" class="btn btn-primary" id="guard-login-btn">Log In to Continue</a>
+          <a href="login.html?tab=register" class="btn btn-outline-primary">Create New Account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Common Full Event Disclosure Modal -->
+  <div id="event-disclosure-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <span id="disc-category" class="event-card-category" style="position: static; margin-bottom: 4px; display: inline-block;">Tech Talk</span>
+          <h3 class="modal-title" id="disc-title">Event Disclosure</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('event-disclosure-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: var(--bg-cream); padding: 14px 18px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 18px;">
+          <div style="font-size: 0.92rem; margin-bottom: 6px;"><strong>Date & Time:</strong> <span id="disc-date"></span></div>
+          <div style="font-size: 0.92rem; margin-bottom: 6px;"><strong>Venue / Mode:</strong> <span id="disc-venue"></span></div>
+          <div style="font-size: 0.92rem; margin-bottom: 6px;"><strong>Speaker:</strong> <span id="disc-speaker"></span></div>
+          <div style="font-size: 0.92rem;"><strong>Join Link:</strong> <span id="disc-meet-link"></span></div>
+        </div>
+
+        <h4 style="color: var(--primary-dark); margin-bottom: 8px;">Event Overview</h4>
+        <p id="disc-summary" style="font-size: 0.9rem; margin-bottom: 18px; line-height: 1.6;"></p>
+
+        <h4 style="color: var(--primary-dark); margin-bottom: 8px;">Official Agenda</h4>
+        <ul id="disc-agenda-list" style="padding-left: 20px; font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;"></ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-primary" onclick="closeModal('event-disclosure-modal')">Close</button>
+        <button class="btn btn-primary" id="disc-rsvp-btn">Confirm RSVP & Get Pass</button>
+      </div>
+    </div>
+  </div>
+  
+
+  
+  <!-- Firebase Authentication & Cloud Storage SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/mentorship.js"></script>
+  <script src="js/directory.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAlumniDirectory();
+    });
+  </script>
+</body>
+</html>

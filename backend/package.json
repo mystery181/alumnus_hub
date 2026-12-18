@@ -1,0 +1,22 @@
+{
+  "name": "alumnushub",
+  "version": "1.0.0",
+  "description": "AlumnusHub - Centralized Alumni & Mentorship Web Portal (University Alumni & Mentorship Portal)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
+  },
+  "keywords": [
+    "alumni",
+    "mentorship",
+    "bca-project",
+    "events",
+    "donations"
+  ],
+  "author": "BCA Department, University of Allahabad",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

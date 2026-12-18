@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation & Institutional Giving | AlumnusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Primary Navigation -->
+  <nav class="main-navbar">
+    <a href="index.html" class="brand-wrapper">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-info">
+        <span class="brand-name">AlumnusHub</span>
+        <span class="brand-tagline">University Alumni & Mentorship Network</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link ">Home</a></li>
+      <li><a href="events.html" class="nav-link ">Events</a></li>
+      <li><a href="mentorship.html" class="nav-link ">Mentorship</a></li>
+      <li><a href="directory.html" class="nav-link ">Alumni Directory</a></li>
+      <li><a href="jobs.html" class="nav-link ">Job Referrals</a></li>
+      <li><a href="donation.html" class="nav-link active">Donate</a></li>
+      <li><a href="about.html" class="nav-link ">About</a></li>
+    </ul>
+
+    <div id="nav-user-actions" class="user-profile-menu"></div>
+  </nav>
+  
+
+  <div class="container section">
+    <div class="section-header-center">
+      <h1 class="section-title">Support Your Alma Mater</h1>
+    </div>
+
+    <div class="donation-grid">
+      <!-- Interactive Donation Form with 5 Payment Methods Simulation -->
+      <div class="donation-card">
+        <h2 style="font-size: 1.4rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 18px;">Contribution Portal</h2>
+        
+        <!-- Auth status warning for non-logged-in users -->
+        <div id="donation-auth-warning" style="display: none; background: #fff3e0; border: 1px solid #ffe0b2; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.88rem; color: #e65100; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 1.2rem;">🔒</span>
+            <span><strong>Login Required:</strong> Please log in to make a verified donation and obtain your 80G Tax Exemption Receipt.</span>
+          </div>
+          <a href="login.html?redirect=donation.html" class="btn btn-sm btn-primary" style="padding: 4px 14px;">Sign In Now &rarr;</a>
+        </div>
+
+        <form onsubmit="initiateDonationProcess(event)">
+          <!-- Target University / College Selection -->
+          <div class="form-group" style="background: var(--bg-cream, #fbf7f2); border: 1.5px solid var(--border-color, #e0d7ce); border-radius: 10px; padding: 14px; margin-bottom: 18px;">
+            <label class="form-label" style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-weight: 800; color: var(--primary-dark); font-size: 0.95rem;">🏛️ Target Institution / College in India</span>
+              <span style="font-size: 0.75rem; background: var(--color-primary); color: #fff; padding: 2px 8px; border-radius: 12px;">Earmarked Beneficiary</span>
+            </label>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+              Select from top Indian universities & institutes, or type your own college/university name. Your contribution is strictly routed and earmarked for your chosen institution's welfare account.
+            </p>
+            <input list="universities-list" id="donor-university" class="form-control" placeholder="Search or type your University / College name across India..." required oninput="updateUniversityAssurance(this.value)">
+            <datalist id="universities-list">
+              <!-- Central Universities -->
+              <option value="University of Allahabad, Prayagraj">
+              <option value="Banaras Hindu University (BHU), Varanasi">
+              <option value="Jawaharlal Nehru University (JNU), New Delhi">
+              <option value="University of Delhi (DU), New Delhi">
+              <option value="Aligarh Muslim University (AMU), Aligarh">
+              <option value="Jamia Millia Islamia, New Delhi">
+              <option value="University of Hyderabad (UoH), Hyderabad">
+              <option value="Visva-Bharati University, Santiniketan">
+              <option value="Pondicherry University, Puducherry">
+              <option value="North-Eastern Hill University (NEHU), Shillong">
+
+              <!-- IITs -->
+              <option value="IIT Bombay (Indian Institute of Technology Bombay)">
+              <option value="IIT Delhi (Indian Institute of Technology Delhi)">
+              <option value="IIT Madras (Indian Institute of Technology Madras)">
+              <option value="IIT Kanpur (Indian Institute of Technology Kanpur)">
+              <option value="IIT Kharagpur (Indian Institute of Technology Kharagpur)">
+              <option value="IIT Roorkee (Indian Institute of Technology Roorkee)">
+              <option value="IIT Guwahati (Indian Institute of Technology Guwahati)">
+              <option value="IIT BHU (Indian Institute of Technology Varanasi)">
+              <option value="IIT Hyderabad (Indian Institute of Technology Hyderabad)">
+              <option value="IIT Indore (Indian Institute of Technology Indore)">
+
+              <!-- NITs & IIITs -->
+              <option value="NIT Trichy (National Institute of Technology Tiruchirappalli)">
+              <option value="NIT Surathkal (National Institute of Technology Karnataka)">
+              <option value="NIT Rourkela (National Institute of Technology Rourkela)">
+              <option value="NIT Calicut (National Institute of Technology Calicut)">
+              <option value="NIT Warangal (National Institute of Technology Warangal)">
+              <option value="MNIT Jaipur (Malaviya National Institute of Technology)">
+              <option value="MNNIT Allahabad (Motilal Nehru National Institute of Technology)">
+              <option value="VNIT Nagpur (Visvesvaraya National Institute of Technology)">
+              <option value="IIIT Hyderabad (International Institute of Information Technology)">
+              <option value="IIIT Allahabad (Indian Institute of Information Technology)">
+              <option value="IIIT Bangalore (International Institute of Information Technology)">
+              <option value="IIIT Delhi (Indraprastha Institute of Information Technology)">
+
+              <!-- Premier State & Technical Universities -->
+              <option value="Anna University, Chennai">
+              <option value="Jadavpur University, Kolkata">
+              <option value="University of Calcutta, Kolkata">
+              <option value="University of Mumbai, Mumbai">
+              <option value="Savitribai Phule Pune University (SPPU), Pune">
+              <option value="Panjab University, Chandigarh">
+              <option value="Osmania University, Hyderabad">
+              <option value="Bangalore University, Bengaluru">
+              <option value="Calicut University, Kerala">
+              <option value="Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow">
+              <option value="Delhi Technological University (DTU), New Delhi">
+              <option value="Netaji Subhas University of Technology (NSUT), New Delhi">
+              <option value="Harcourt Butler Technical University (HBTU), Kanpur">
+              <option value="Madhav Institute of Technology & Science, Gwalior">
+              <option value="College of Engineering, Pune (COEP)">
+              <option value="Veermata Jijabai Technological Institute (VJTI), Mumbai">
+
+              <!-- Renowned Deemed & Private Universities -->
+              <option value="BITS Pilani (Birla Institute of Technology and Science)">
+              <option value="BITS Pilani - Goa Campus">
+              <option value="BITS Pilani - Hyderabad Campus">
+              <option value="Vellore Institute of Technology (VIT), Vellore">
+              <option value="Manipal Academy of Higher Education (MAHE), Manipal">
+              <option value="Thapar Institute of Engineering and Technology, Patiala">
+              <option value="SRM Institute of Science and Technology, Chennai">
+              <option value="Amity University, Noida">
+              <option value="Shiv Nadar University, Greater Noida">
+              <option value="Ashoka University, Sonipat">
+              <option value="Symbiosis International University, Pune">
+              <option value="Christ University, Bengaluru">
+            </datalist>
+
+            <!-- Verification & Escrow routing badge -->
+            <div id="univ-assurance-tag" style="margin-top: 8px; font-size: 0.8rem; color: #2e7d32; display: flex; align-items: center; gap: 6px; font-weight: 600;">
+              <span>🛡️</span>
+              <span id="univ-assurance-text">Funds will be strictly credited to the earmarked alumni welfare account of the selected institution.</span>
+            </div>
+          </div>
+
+          <!-- Amount Selector -->
+          <div class="form-group">
+            <label class="form-label">Select Contribution Amount (INR)</label>
+            <div class="tier-selector">
+              <button type="button" class="tier-btn" onclick="setDonationAmount(1000, this)">₹1,000</button>
+              <button type="button" class="tier-btn active" onclick="setDonationAmount(5000, this)">₹5,000</button>
+              <button type="button" class="tier-btn" onclick="setDonationAmount(10000, this)">₹10,000</button>
+              <button type="button" class="tier-btn" onclick="setDonationAmount(25000, this)">₹25,000</button>
+            </div>
+            <input type="number" id="custom-amount" class="form-control" value="5000" min="100" required placeholder="Or enter custom amount in ₹">
+          </div>
+
+          <!-- Fund Purpose Tagging -->
+          <div class="form-group">
+            <label class="form-label">Designate Fund Purpose</label>
+            <select class="form-select" id="donation-purpose" required>
+              <option value="Computer Lab & AI Infrastructure">Computer Lab & AI Infrastructure</option>
+              <option value="Student Merit Scholarships">Student Merit Scholarships</option>
+              <option value="Central Library Research Books & Journals">Central Library Research Books & Journals</option>
+              <option value="Innovation & Student Startup Incubation">Innovation & Student Startup Incubation</option>
+              <option value="General Institutional Development Fund">General Institutional Development Fund</option>
+            </select>
+          </div>
+
+          <!-- Donor Details -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" id="donor-name" class="form-control" placeholder="Alumnus / Donor Name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email for Tax Receipt</label>
+              <input type="email" id="donor-email" class="form-control" placeholder="receipt@domain.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Encouragement Message (Optional)</label>
+            <input type="text" id="donor-message" class="form-control" placeholder="e.g. Proud to support our department labs!">
+          </div>
+
+          <!-- 5 Payment Options -->
+          <div class="form-group" style="margin-top: 24px;">
+            <label class="form-label" style="font-size: 1rem; color: var(--primary-dark);">Choose from 5 Payment Modes (Interactive Simulation)</label>
+            
+            <div class="payment-method-selector">
+              <div class="payment-method-item active" data-method="upi" onclick="selectPaymentMethod('upi')">
+                <div class="payment-icon-box">📱</div>
+                <div style="flex: 1;">
+                  <strong style="display: block; font-size: 0.95rem;">1. UPI & QR Code</strong>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Instant via Google Pay, PhonePe, Paytm, or BHIM</span>
+                </div>
+              </div>
+
+              <div class="payment-method-item" data-method="card" onclick="selectPaymentMethod('card')">
+                <div class="payment-icon-box">💳</div>
+                <div style="flex: 1;">
+                  <strong style="display: block; font-size: 0.95rem;">2. Credit / Debit Card</strong>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Visa, MasterCard, RuPay, Maestro</span>
+                </div>
+              </div>
+
+              <div class="payment-method-item" data-method="netbanking" onclick="selectPaymentMethod('netbanking')">
+                <div class="payment-icon-box">🏦</div>
+                <div style="flex: 1;">
+                  <strong style="display: block; font-size: 0.95rem;">3. Net Banking</strong>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">State Bank of India, HDFC Bank, ICICI, Axis Bank</span>
+                </div>
+              </div>
+
+              <div class="payment-method-item" data-method="neft" onclick="selectPaymentMethod('neft')">
+                <div class="payment-icon-box">📄</div>
+                <div style="flex: 1;">
+                  <strong style="display: block; font-size: 0.95rem;">4. NEFT / RTGS Direct Transfer</strong>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Direct transfer to university verified alumni account</span>
+                </div>
+              </div>
+
+              <div class="payment-method-item" data-method="cheque" onclick="selectPaymentMethod('cheque')">
+                <div class="payment-icon-box">✍️</div>
+                <div style="flex: 1;">
+                  <strong style="display: block; font-size: 0.95rem;">5. Institutional Cheque / Demand Draft</strong>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Payable to 'Registrar, University Alumni Welfare Fund'</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-accent btn-lg" style="width: 100%; margin-top: 14px;">
+            Proceed to Secure Payment & Receipt &rarr;
+          </button>
+        </form>
+      </div>
+
+      <!-- Donor Wall & Verified Contributions -->
+      <div>
+        <div style="background: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); margin-bottom: 24px;">
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px;">Recent Alumni Contributions</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px;">
+            Live audit of verified financial support received for academic infrastructure.
+          </p>
+
+          <div id="recent-donations-wall"></div>
+        </div>
+
+        <div style="background: var(--bg-cream); border: 1px dashed #c4b5a6; border-radius: 12px; padding: 20px; font-size: 0.88rem; line-height: 1.6;">
+          <h4 style="color: var(--primary-dark); margin-bottom: 6px;">📜 80G Tax Exemption Guaranteed</h4>
+          <p style="color: var(--text-body);">
+            All contributions to the University Alumni Welfare Trust qualify for 50% tax deduction under Section 80G of the Indian Income Tax Act. Official receipts with registration seal are generated immediately upon completion.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>AlumnusHub</h3>
+          <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 14px;">
+            A centralized, intelligent alumni engagement platform connecting students, alumni, and institutions for mentorship, event participation, career growth, and institutional development across B.Tech, BCA, B.Sc, MCA, MBA, and M.Tech programs.
+          </p>
+          <p style="font-size: 0.82rem; color: #bcaaa4;">
+            University Alumni Association • University of Allahabad
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="mentorship.html">Find a Mentor</a></li>
+            <li><a href="directory.html">Alumni Network</a></li>
+            <li><a href="donation.html">Support Alma Mater</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html?role=student">Student Portal</a></li>
+            <li><a href="login.html?role=alumni">Alumni Portal</a></li>
+            <li><a href="login.html?role=admin">Admin Control</a></li>
+            <li><a href="about.html">About Network</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institution</h4>
+          <p style="font-size: 0.88rem; line-height: 1.6; color: #d7ccc8; margin-bottom: 8px;">
+            Alumni Relations & Career Guidance Cell<br>
+            University of Allahabad, Prayagraj, UP<br>
+            Email: alumnushub@alumnus.edu
+          </p>
+          <span style="display: inline-block; font-size: 0.76rem; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 4px;">
+            Official Alumni Network
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 AlumnusHub. All rights reserved. University Alumni Association.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Common Auth Guard Modal -->
+  <div id="auth-guard-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">🔒 Authentication Required</h3>
+        <button class="modal-close-btn" onclick="closeModal('auth-guard-modal')">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 30px;">
+        <div style="font-size: 3rem; margin-bottom: 12px;">🛡️</div>
+        <h3 id="guard-event-title" style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.3rem;">Confidential Event Disclosure</h3>
+        <p id="guard-event-speaker" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;"></p>
+        <div style="background: var(--bg-cream); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; margin-bottom: 20px; font-size: 0.9rem; text-align: left; line-height: 1.5;">
+          <strong>Notice:</strong> To protect confidential meeting links, view the complete minute-by-minute agenda, access speaker contact info, and reserve an RSVP seat, you must be logged in as a student, alumnus, or faculty member.
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <a href="login.html" class="btn btn-primary" id="guard-login-btn">Log In to Continue</a>
+          <a href="login.html?tab=register" class="btn btn-outline-primary">Create New Account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Common Full Event Disclosure Modal -->
+  <div id="event-disclosure-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <span id="disc-category" class="event-card-category" style="position: static; margin-bottom: 4px; display: inline-block;">Tech Talk</span>
+          <h3 class="modal-title" id="disc-title">Event Disclosure</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('event-disclosure-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: var(--bg-cream); padding: 14px 18px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 18px;">
+          <div style="font-size: 0.92rem; margin-bottom: 6px;"><strong>Date & Time:</strong> <span id="disc-date"></span></div>
+          <div style="font-size: 0.92rem; margin-bottom: 6px;"><strong>Venue / Mode:</strong> <span id="disc-venue"></span></div>
+          <div style="font-size: 0.92rem; margin-bottom: 6px;"><strong>Speaker:</strong> <span id="disc-speaker"></span></div>
+          <div style="font-size: 0.92rem;"><strong>Join Link:</strong> <span id="disc-meet-link"></span></div>
+        </div>
+
+        <h4 style="color: var(--primary-dark); margin-bottom: 8px;">Event Overview</h4>
+        <p id="disc-summary" style="font-size: 0.9rem; margin-bottom: 18px; line-height: 1.6;"></p>
+
+        <h4 style="color: var(--primary-dark); margin-bottom: 8px;">Official Agenda</h4>
+        <ul id="disc-agenda-list" style="padding-left: 20px; font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;"></ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-primary" onclick="closeModal('event-disclosure-modal')">Close</button>
+        <button class="btn btn-primary" id="disc-rsvp-btn">Confirm RSVP & Get Pass</button>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- Payment Simulation Gateway Modal -->
+  <div id="payment-simulation-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🔐 Simulated Payment Processing</h3>
+        <button class="modal-close-btn" onclick="closeModal('payment-simulation-modal')">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <div style="font-size: 2.2rem; margin-bottom: 10px;">💳</div>
+        <h4 style="color: var(--primary-dark); font-size: 1.3rem;" id="otp-amount">₹5,000</h4>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;" id="otp-purpose">Computer Lab Infrastructure</div>
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 18px;" id="otp-university">🏛️ University of Allahabad</div>
+
+        <div style="background: var(--bg-cream); padding: 14px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 20px; text-align: left; font-size: 0.88rem;">
+          <div><strong>Donor:</strong> <span id="otp-donor-name">Aman Verma</span></div>
+          <div><strong>Payment Mode:</strong> <span id="otp-method">UPI / QR</span></div>
+          <div><strong>Gateway Status:</strong> <span style="color: var(--success); font-weight: bold;">Sandbox Live Test</span></div>
+        </div>
+
+        <div class="form-group" style="text-align: center;">
+          <label class="form-label" style="text-align: center;">Enter Simulated OTP Verification</label>
+          <input type="text" class="form-control" value="842106" style="text-align: center; font-size: 1.4rem; letter-spacing: 6px; font-weight: 700; max-width: 240px; margin: 0 auto;">
+          <small style="color: var(--text-muted); display: block; margin-top: 6px;">Pre-filled with test code (842106)</small>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: center;">
+        <button type="button" class="btn btn-outline-primary" onclick="closeModal('payment-simulation-modal')">Cancel</button>
+        <button type="button" class="btn btn-accent" onclick="confirmSimulatedPayment()">Authorize & Generate Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Automated 80G Digital Tax Receipt Modal -->
+  <div id="digital-receipt-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Official Tax-Exempt Digital Receipt</h3>
+        <button class="modal-close-btn" onclick="closeModal('digital-receipt-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="receipt-box" id="printable-receipt">
+          <div class="receipt-watermark">PAID & VERIFIED</div>
+          <div class="receipt-header">
+            <h2 style="font-size: 1.35rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 4px;">ALUMNUSHUB WELFARE TRUST</h2>
+            <div id="rec-university-header" style="font-size: 0.95rem; font-weight: 700; color: var(--primary-dark);">University of Allahabad Alumni Welfare Trust</div>
+            <div style="font-size: 0.78rem; color: #888;">80G Registration No: CIT/80G/2026/8921 | Verified Institution Account</div>
+            <div class="receipt-stamp">Verified Contribution</div>
+          </div>
+
+          <table class="receipt-table">
+            <tr>
+              <th>Receipt Number:</th>
+              <td id="rec-receipt-no">REC-2026-0941</td>
+              <th>Date:</th>
+              <td id="rec-date">2026-09-22</td>
+            </tr>
+            <tr>
+              <th>Transaction Ref:</th>
+              <td id="rec-txn-id">TXN-ALM-89211</td>
+              <th>Payment Mode:</th>
+              <td id="rec-payment-mode">UPI / QR Code</td>
+            </tr>
+            <tr>
+              <th>Donor Name:</th>
+              <td id="rec-donor-name" style="font-weight: 700; color: var(--primary-dark);">Aman Verma</td>
+              <th>Beneficiary Institution:</th>
+              <td id="rec-university" style="font-weight: 700; color: var(--accent-terracotta);">University of Allahabad</td>
+            </tr>
+            <tr>
+              <th>Earmarked Purpose:</th>
+              <td colspan="3" id="rec-purpose">Computer Lab Infrastructure Fund</td>
+            </tr>
+            <tr style="background: #fdfbf7;">
+              <th style="font-size: 1.05rem;">Total Contributed:</th>
+              <td colspan="3" id="rec-amount" style="font-size: 1.3rem; font-weight: 800; color: var(--primary-dark);">₹5,000</td>
+            </tr>
+            <tr>
+              <th>Status:</th>
+              <td colspan="3"><span id="rec-status" style="color: var(--success); font-weight: bold;">Completed</span> (Eligible for 50% Tax Exemption under Sec 80G)</td>
+            </tr>
+          </table>
+
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 24px; padding-top: 14px; border-top: 1px solid #ddd;">
+            <div style="font-size: 0.75rem; color: #888;">
+              System generated electronic receipt.<br>
+              Signed digitally via SHA-256 Hash.
+            </div>
+            <div style="text-align: center;">
+              <div style="font-family: 'Brush Script MT', cursive; font-size: 1.4rem; color: var(--primary);">Dr. Arvind K. Sharma</div>
+              <div style="font-size: 0.75rem; font-weight: 700; border-top: 1px solid #777; padding-top: 2px;">Authorized Officer / HOD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-primary" onclick="window.print()">🖨️ Print / Download PDF</button>
+        <button class="btn btn-primary" onclick="closeModal('digital-receipt-modal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Firebase Authentication & Cloud Storage SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/donation.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRecentDonations();
+      const user = Auth.getUser();
+      const warningEl = document.getElementById('donation-auth-warning');
+      const submitBtn = document.querySelector('button[type="submit"].btn-accent');
+
+      if (user) {
+        document.getElementById('donor-name').value = user.name;
+        document.getElementById('donor-email').value = user.email;
+        if (warningEl) {
+          if (user.role === 'student') {
+            warningEl.style.display = 'flex';
+            warningEl.style.background = '#eefeef';
+            warningEl.style.borderColor = '#c8e6c9';
+            warningEl.style.color = '#1b5e20';
+            warningEl.innerHTML = `
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 1.2rem;">🎓</span>
+                <span><strong>Student Account Detected:</strong> You are the beneficiary of alumni contributions! Institutional donations are reserved for graduated Alumni.</span>
+              </div>
+              <a href="mentorship.html" class="btn btn-sm btn-primary" style="padding: 4px 14px;">Explore Mentors &rarr;</a>
+            `;
+            if (submitBtn) {
+              submitBtn.innerHTML = '🎓 Alumni Exclusive (Students Benefit Here) &rarr;';
+              submitBtn.classList.remove('btn-accent');
+              submitBtn.classList.add('btn-secondary');
+            }
+          } else {
+            warningEl.style.display = 'none';
+          }
+        }
+      } else {
+        if (warningEl) warningEl.style.display = 'flex';
+        if (submitBtn) {
+          submitBtn.innerHTML = '🔒 Log In to Contribute &rarr;';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

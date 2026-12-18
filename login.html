@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Registration | AlumnusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* ── Login Page Specific Styles ── */
+    .password-wrapper {
+      position: relative;
+    }
+    .password-wrapper input {
+      padding-right: 46px;
+    }
+    .toggle-password-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--color-secondary, #8d6e63);
+      padding: 4px;
+      line-height: 1;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .toggle-password-btn:hover {
+      opacity: 1;
+    }
+
+    .divider-or {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 20px 0;
+      color: var(--color-secondary, #8d6e63);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .divider-or::before,
+    .divider-or::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-color, #d7ccc8);
+    }
+
+    .btn-google {
+      width: 100%;
+      padding: 12px 20px;
+      background: #ffffff;
+      color: #3c4043;
+      border: 1.5px solid #dadce0;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-google:hover {
+      background: #f8f9fa;
+      border-color: #c6c6c6;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .btn-google:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-google svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .forgot-password-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--color-primary, #5d4037);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .forgot-password-link:hover {
+      color: var(--accent-terracotta, #bf360c);
+      text-decoration: underline;
+    }
+
+    .auth-status-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      animation: slideInRight 0.3s ease;
+    }
+    .auth-status-bar.show { display: flex; }
+    .auth-status-bar.loading {
+      background: #e3f2fd;
+      color: #1565c0;
+      border: 1px solid #90caf9;
+    }
+    .auth-status-bar.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+    }
+    .auth-status-bar.error {
+      background: #fbe9e7;
+      color: #c62828;
+      border: 1px solid #ef9a9a;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Password Reset Modal */
+    #reset-password-modal .modal-body {
+      text-align: center;
+      padding: 30px;
+    }
+    #reset-password-modal .reset-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+    #reset-password-modal .form-group {
+      text-align: left;
+      margin-top: 16px;
+    }
+
+    /* Password strength indicator */
+    .password-strength {
+      height: 4px;
+      border-radius: 2px;
+      margin-top: 6px;
+      background: #e0e0e0;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .password-strength-bar {
+      height: 100%;
+      border-radius: 2px;
+      transition: all 0.3s;
+      width: 0%;
+    }
+    .password-strength-text {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Primary Navigation -->
+  <nav class="main-navbar">
+    <a href="index.html" class="brand-wrapper">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-info">
+        <span class="brand-name">AlumnusHub</span>
+        <span class="brand-tagline">University Alumni & Mentorship Network</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link ">Home</a></li>
+      <li><a href="events.html" class="nav-link ">Events</a></li>
+      <li><a href="mentorship.html" class="nav-link ">Mentorship</a></li>
+      <li><a href="directory.html" class="nav-link ">Alumni Directory</a></li>
+      <li><a href="jobs.html" class="nav-link ">Job Referrals</a></li>
+      <li><a href="donation.html" class="nav-link ">Donate</a></li>
+      <li><a href="about.html" class="nav-link ">About</a></li>
+    </ul>
+
+    <div id="nav-user-actions" class="user-profile-menu"></div>
+  </nav>
+  
+
+  <div class="container section">
+    <div class="section-header-center">
+      <h1 class="section-title">Welcome to AlumnusHub</h1>
+      <p class="section-subtitle">
+        Sign in to your account or register as a Student or Alumnus.
+      </p>
+      <div style="display: inline-flex; align-items: center; gap: 8px; background: #fff3e0; border: 1px solid #ffe0b2; color: #e65100; font-size: 0.82rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-top: 10px;">
+        <span>🔥</span> Powered by Firebase Authentication
+      </div>
+    </div>
+
+    <div class="auth-box">
+      <!-- 2 Clean Switchable Tabs: Login & Register -->
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-btn-login" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab-btn" id="tab-btn-register" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <div class="auth-content">
+
+        <!-- ═══════════════ UNIFIED LOGIN ═══════════════ -->
+        <div id="view-login" class="auth-view">
+          <div id="status-login" class="auth-status-bar"></div>
+
+          <form onsubmit="handleUnifiedLoginSubmit(event)">
+            <div class="form-group">
+              <label class="form-label">Email Address or Roll Number</label>
+              <input type="text" id="login-id" class="form-control" placeholder="e.g. student@alumnus.edu or alumni@tech.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="login-pwd" class="form-control" placeholder="Enter your password" required>
+                <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('login-pwd', this)">👁️</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-login-unified" style="width: 100%;">Sign In</button>
+          </form>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <a class="forgot-password-link" onclick="openResetModal('login')">🔑 Forgot Password?</a>
+            <a class="forgot-password-link" style="color: var(--text-muted);" onclick="switchAuthTab('register')">New here? Create an account &rarr;</a>
+          </div>
+
+          <div class="divider-or">or continue with</div>
+
+          <button class="btn-google" id="btn-google-login" onclick="handleGoogleLogin(null)">
+            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Sign in with Google
+          </button>
+
+          <div class="demo-accounts-panel">
+            <div class="demo-accounts-title">⚡ Instant Demo Logins</div>
+            <div class="demo-btn-group">
+              <button type="button" class="demo-btn" onclick="fillAndLogin('student@alumnus.edu', 'student')">
+                <span><strong>Ayush Saxena</strong> • Student (B.Tech 5th Sem)</span>
+                <span style="color: var(--accent-terracotta);">Login &rarr;</span>
+              </button>
+              <button type="button" class="demo-btn" onclick="fillAndLogin('alumni@tech.com', 'alumni')">
+                <span><strong>Aman Verma</strong> • Alumnus (Google • B.Tech '21)</span>
+                <span style="color: var(--accent-terracotta);">Login &rarr;</span>
+              </button>
+              <button type="button" class="demo-btn" onclick="fillAndLogin('ananya.r@amazon.com', 'alumni')">
+                <span><strong>Ananya Roy</strong> • Alumna (Amazon • MBA '21)</span>
+                <span style="color: var(--accent-terracotta);">Login &rarr;</span>
+              </button>
+              <button type="button" class="demo-btn" onclick="fillAndLogin('pooja.t@cloudcorp.com', 'alumni')">
+                <span><strong>Pooja Trivedi</strong> • Alumna (Microsoft • BCA '20)</span>
+                <span style="color: var(--accent-terracotta);">Login &rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-color); text-align: center;">
+            <a href="javascript:void(0)" onclick="openAdminPortalModal()" style="font-size: 0.8rem; color: var(--text-muted); text-decoration: none; font-weight: 600;">
+              🏛️ Institutional Administrator? <span style="color: var(--primary-dark); text-decoration: underline;">Open Admin Access</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ═══════════════ REGISTRATION FORM ═══════════════ -->
+        <div id="view-register" class="auth-view" style="display: none;">
+          <div id="status-register" class="auth-status-bar"></div>
+
+          <div style="margin-bottom: 18px;">
+            <label class="form-label" style="margin-bottom: 8px; display: block;">I am registering as a:</label>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="pill-btn pill-btn-fill" id="reg-toggle-student" onclick="toggleRegRole('student')" style="flex: 1; padding: 8px;">🎓 Current Student</button>
+              <button type="button" class="pill-btn pill-btn-outline" id="reg-toggle-alumni" onclick="toggleRegRole('alumni')" style="flex: 1; padding: 8px;">💼 Graduated Alumnus</button>
+            </div>
+          </div>
+
+          <form onsubmit="handleRegisterSubmit(event)">
+            <input type="hidden" id="reg-role" value="student">
+            
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="reg-name" class="form-control" placeholder="Your full legal name" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="reg-email" class="form-control" placeholder="name@domain.com" required>
+            </div>
+
+            <!-- EXPANDED COURSES (B.Tech, BCA, B.Sc, MCA, MBA, M.Tech, Other) -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div class="form-group">
+                <label class="form-label">Degree / Program</label>
+                <select id="reg-dept" class="form-select">
+                  <option value="B.Tech">B.Tech (Engineering)</option>
+                  <option value="BCA">BCA (Computer Applications)</option>
+                  <option value="B.Sc">B.Sc (Computer Science / IT)</option>
+                  <option value="MCA">MCA (Master of Computer Applications)</option>
+                  <option value="MBA">MBA (Management & Tech)</option>
+                  <option value="M.Tech">M.Tech (Engineering & Research)</option>
+                  <option value="Law">Law (LL.B / LL.M)</option>
+                  <option value="Other">Other University Program</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Graduation Year</label>
+                <input type="number" id="reg-batch" class="form-control" value="2026" min="1980" max="2032" required>
+              </div>
+            </div>
+
+            <!-- Alumni-specific Fields -->
+            <div id="reg-alumni-extra" style="display: none;">
+              <div class="form-group">
+                <label class="form-label">Current Company / Organization</label>
+                <input type="text" id="reg-company" class="form-control" placeholder="e.g. Google, Microsoft, Startup, Consulting">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Job Title / Designation</label>
+                <input type="text" id="reg-designation" class="form-control" placeholder="e.g. Software Engineer, Product Manager, Analyst">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mentorship Domain / Skills</label>
+                <input type="text" id="reg-skills" class="form-control" placeholder="e.g. Cloud, Product, Python, Data Analytics, Strategy">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password (Min 6 Characters)</label>
+              <div class="password-wrapper">
+                <input type="password" id="reg-pwd" class="form-control" placeholder="Create a secure password" minlength="6" required oninput="updatePasswordStrength(this.value)">
+                <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('reg-pwd', this)">👁️</button>
+              </div>
+              <div class="password-strength"><div class="password-strength-bar" id="pwd-strength-bar"></div></div>
+              <div class="password-strength-text" id="pwd-strength-text"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Confirm Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="reg-pwd-confirm" class="form-control" placeholder="Re-enter your password" minlength="6" required>
+                <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('reg-pwd-confirm', this)">👁️</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="width: 100%;" id="reg-submit-btn">Register Student Account</button>
+          </form>
+
+          <div class="divider-or">or register with</div>
+
+          <button class="btn-google" id="btn-google-register" onclick="handleGoogleRegister()">
+            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Sign up with Google
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>AlumnusHub</h3>
+          <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 14px;">
+            A centralized, intelligent alumni engagement platform connecting students, alumni, and institutions for mentorship, event participation, career growth, and institutional development across B.Tech, BCA, B.Sc, MCA, MBA, and M.Tech programs.
+          </p>
+          <p style="font-size: 0.82rem; color: #bcaaa4;">
+            University Alumni Association • University of Allahabad
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="mentorship.html">Find a Mentor</a></li>
+            <li><a href="directory.html">Alumni Network</a></li>
+            <li><a href="donation.html">Support Alma Mater</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html?role=student">Student Portal</a></li>
+            <li><a href="login.html?role=alumni">Alumni Portal</a></li>
+            <li><a href="login.html?role=admin">Admin Control</a></li>
+            <li><a href="about.html">About Network</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institution</h4>
+          <p style="font-size: 0.88rem; line-height: 1.6; color: #d7ccc8; margin-bottom: 8px;">
+            Alumni Relations & Career Guidance Cell<br>
+            University of Allahabad, Prayagraj, UP<br>
+            Email: alumnushub@alumnus.edu
+          </p>
+          <span style="display: inline-block; font-size: 0.76rem; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 4px;">
+            Official Alumni Network
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 AlumnusHub. All rights reserved. University Alumni Association.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Password Reset Modal -->
+  <div id="reset-password-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🔑 Reset Password</h3>
+        <button class="modal-close-btn" onclick="closeModal('reset-password-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="reset-icon">📧</div>
+        <h3 style="color: var(--primary-dark, #3e2723); margin-bottom: 8px; font-size: 1.1rem;">Forgot your password?</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted, #8d6e63); margin-bottom: 4px;">
+          Enter your registered email and we'll send you a password reset link via Firebase.
+        </p>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="reset-email" class="form-control" placeholder="Enter your email address" required>
+        </div>
+        <div id="reset-status" class="auth-status-bar" style="margin-top: 12px;"></div>
+        <div style="display: flex; gap: 12px; justify-content: center; margin-top: 18px;">
+          <button class="btn btn-primary" id="btn-send-reset" onclick="handlePasswordReset()" style="min-width: 180px;">Send Reset Link</button>
+          <button class="btn btn-outline-primary" onclick="closeModal('reset-password-modal')">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Institutional Admin Access Modal (Separated from Student/Alumni Login) -->
+  <div id="admin-login-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 460px;">
+      <div class="modal-header" style="background: #3e2723; color: #ffffff;">
+        <h3 class="modal-title" style="color: #ffffff; display: flex; align-items: center; gap: 8px;">
+          <span>🏛️</span> Institutional Admin Portal
+        </h3>
+        <button class="modal-close-btn" style="color: #ffffff;" onclick="closeModal('admin-login-modal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 26px;">
+        <div id="status-admin" class="auth-status-bar"></div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+          Restricted access for university administrators, HoDs, and Alumni Relations coordinators.
+        </p>
+
+        <form onsubmit="handleAdminLoginSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Institutional Admin Email</label>
+            <input type="email" id="admin-id" class="form-control" placeholder="e.g. admin@alumnus.edu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Master Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="admin-pwd" class="form-control" placeholder="Enter admin password" required>
+              <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('admin-pwd', this)">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="btn-login-admin" style="width: 100%;">Sign In as Administrator</button>
+        </form>
+
+        <div class="demo-accounts-panel" style="margin-top: 18px;">
+          <div class="demo-accounts-title">⚡ Demo Admin Access</div>
+          <button type="button" class="demo-btn" onclick="fillAndLogin('admin@alumnus.edu', 'admin', 'admin')">
+            <span><strong>Dr. Arvind Kumar Sharma</strong> (HoD CSE)</span>
+            <span style="color: var(--accent-terracotta);">Login &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Common Auth Guard Modal -->
+  <div id="auth-guard-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">🔒 Authentication Required</h3>
+        <button class="modal-close-btn" onclick="closeModal('auth-guard-modal')">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 30px;">
+        <div style="font-size: 3rem; margin-bottom: 12px;">🛡️</div>
+        <h3 id="guard-event-title" style="color: var(--primary-dark); margin-bottom: 8px; font-size: 1.3rem;">Confidential Event Disclosure</h3>
+        <p id="guard-event-speaker" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;"></p>
+        <div style="background: var(--bg-cream); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; margin-bottom: 20px; font-size: 0.9rem; text-align: left; line-height: 1.5;">
+          <strong>Notice:</strong> To protect confidential meeting links, view the complete minute-by-minute agenda, access speaker contact info, and reserve an RSVP seat, you must be logged in as a student, alumnus, or faculty member.
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <a href="login.html" class="btn btn-primary" id="guard-login-btn">Log In to Continue</a>
+          <a href="login.html?tab=register" class="btn btn-outline-primary">Create New Account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Common Full Event Disclosure Modal -->
+  <div id="event-disclosure-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <span id="disc-category" class="event-card-category" style="position: static; margin-bottom: 4px; display: inline-block;">Tech Talk</span>
+          <h3 class="modal-title" id="disc-title">Event Disclosure</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('event-disclosure-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: var(--bg-cream); padding: 14px 18px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 18px;">
+          <div style="font-size: 0.92rem; margin-bottom: 6px;"><strong>Date & Time:</strong> <span id="disc-date"></span></div>
+          <div style="font-size: 0.92rem; margin-bottom: 6px;"><strong>Venue / Mode:</strong> <span id="disc-venue"></span></div>
+          <div style="font-size: 0.92rem; margin-bottom: 6px;"><strong>Speaker:</strong> <span id="disc-speaker"></span></div>
+          <div style="font-size: 0.92rem;"><strong>Join Link:</strong> <span id="disc-meet-link"></span></div>
+        </div>
+
+        <h4 style="color: var(--primary-dark); margin-bottom: 8px;">Event Overview</h4>
+        <p id="disc-summary" style="font-size: 0.9rem; margin-bottom: 18px; line-height: 1.6;"></p>
+
+        <h4 style="color: var(--primary-dark); margin-bottom: 8px;">Official Agenda</h4>
+        <ul id="disc-agenda-list" style="padding-left: 20px; font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;"></ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-primary" onclick="closeModal('event-disclosure-modal')">Close</button>
+        <button class="btn btn-primary" id="disc-rsvp-btn">Confirm RSVP & Get Pass</button>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- Firebase Authentication & Cloud Storage SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // ──────────────────────────────────────────────
+    // Tab Switching (Unified Login & Register)
+    // ──────────────────────────────────────────────
+    function switchAuthTab(tab) {
+      const normalizedTab = (tab === 'register') ? 'register' : 'login';
+      document.querySelectorAll('.auth-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.auth-view').forEach(v => v.style.display = 'none');
+
+      const targetBtn = document.getElementById('tab-btn-' + normalizedTab);
+      const targetView = document.getElementById('view-' + normalizedTab);
+      if (targetBtn) targetBtn.classList.add('active');
+      if (targetView) targetView.style.display = 'block';
+    }
+
+    function openAdminPortalModal() {
+      hideStatusBar('admin');
+      openModal('admin-login-modal');
+    }
+
+    // ──────────────────────────────────────────────
+    // Registration Role Toggle (Student vs Alumni)
+    // ──────────────────────────────────────────────
+    function toggleRegRole(role) {
+      document.getElementById('reg-role').value = role;
+      const extra = document.getElementById('reg-alumni-extra');
+      const submitBtn = document.getElementById('reg-submit-btn');
+      const sToggle = document.getElementById('reg-toggle-student');
+      const aToggle = document.getElementById('reg-toggle-alumni');
+      const batchInput = document.getElementById('reg-batch');
+
+      if (role === 'alumni') {
+        extra.style.display = 'block';
+        submitBtn.textContent = 'Register Alumni Account';
+        aToggle.className = 'pill-btn pill-btn-fill';
+        sToggle.className = 'pill-btn pill-btn-outline';
+        if (batchInput && batchInput.value === '2026') batchInput.value = '2021';
+      } else {
+        extra.style.display = 'none';
+        submitBtn.textContent = 'Register Student Account';
+        sToggle.className = 'pill-btn pill-btn-fill';
+        aToggle.className = 'pill-btn pill-btn-outline';
+        if (batchInput && batchInput.value === '2021') batchInput.value = '2026';
+      }
+    }
+
+    // ──────────────────────────────────────────────
+    // Status Bar Helper
+    // ──────────────────────────────────────────────
+    function showStatusBar(role, type, message) {
+      const bar = document.getElementById('status-' + role);
+      if (!bar) return;
+      bar.className = 'auth-status-bar show ' + type;
+      if (type === 'loading') {
+        bar.innerHTML = '<span class="spinner"></span> ' + message;
+      } else {
+        bar.innerHTML = message;
+      }
+    }
+
+    function hideStatusBar(role) {
+      const bar = document.getElementById('status-' + role);
+      if (bar) {
+        bar.className = 'auth-status-bar';
+        bar.innerHTML = '';
+      }
+    }
+
+    // ──────────────────────────────────────────────
+    // Password Visibility Toggle
+    // ──────────────────────────────────────────────
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    // ──────────────────────────────────────────────
+    // Password Strength Meter
+    // ──────────────────────────────────────────────
+    function updatePasswordStrength(password) {
+      const bar = document.getElementById('pwd-strength-bar');
+      const text = document.getElementById('pwd-strength-text');
+      if (!bar || !text) return;
+
+      let strength = 0;
+      if (password.length >= 6) strength++;
+      if (password.length >= 10) strength++;
+      if (/[A-Z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+      if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+      const levels = [
+        { width: '0%', color: '#e0e0e0', label: '' },
+        { width: '20%', color: '#ef5350', label: 'Very Weak' },
+        { width: '40%', color: '#ff9800', label: 'Weak' },
+        { width: '60%', color: '#ffc107', label: 'Fair' },
+        { width: '80%', color: '#8bc34a', label: 'Strong' },
+        { width: '100%', color: '#4caf50', label: 'Very Strong' }
+      ];
+
+      const level = levels[strength] || levels[0];
+      bar.style.width = level.width;
+      bar.style.background = level.color;
+      text.textContent = password.length > 0 ? level.label : '';
+      text.style.color = level.color;
+    }
+
+    // ──────────────────────────────────────────────
+    // Unified Login Handler (Auto-detects Student / Alumni / Admin)
+    // ──────────────────────────────────────────────
+    async function executeLogin(identifier, password, expectedRole, statusTarget, btn, defaultBtnText) {
+      btn.textContent = "Authenticating...";
+      btn.disabled = true;
+      showStatusBar(statusTarget, 'loading', 'Connecting to Firebase...');
+
+      try {
+        const res = await Auth.login(identifier, password, expectedRole);
+
+        if (res.success) {
+          showStatusBar(statusTarget, 'success', '✅ ' + (res.message || 'Login successful!'));
+          showToast("Welcome back, " + res.user.name + "!", "success");
+          const urlParams = new URLSearchParams(window.location.search);
+          const redirect = urlParams.get('redirect') || 'index.html';
+          setTimeout(() => window.location.href = redirect, 800);
+        } else {
+          showStatusBar(statusTarget, 'error', '❌ ' + res.message);
+          showToast(res.message, "error");
+        }
+      } catch (err) {
+        showStatusBar(statusTarget, 'error', '❌ ' + err.message);
+        showToast("Authentication Error: " + err.message, "error");
+      } finally {
+        btn.textContent = defaultBtnText;
+        btn.disabled = false;
+      }
+    }
+
+    async function handleUnifiedLoginSubmit(e) {
+      e.preventDefault();
+      const idInput = document.getElementById('login-id');
+      const pwdInput = document.getElementById('login-pwd');
+      const btn = document.getElementById('btn-login-unified');
+      await executeLogin(idInput.value, pwdInput.value, null, 'login', btn, 'Sign In');
+    }
+
+    async function handleAdminLoginSubmit(e) {
+      e.preventDefault();
+      const idInput = document.getElementById('admin-id');
+      const pwdInput = document.getElementById('admin-pwd');
+      const btn = document.getElementById('btn-login-admin');
+      await executeLogin(idInput.value, pwdInput.value, 'admin', 'admin', btn, 'Sign In as Administrator');
+    }
+
+    // ──────────────────────────────────────────────
+    // Google Sign-In / Sign-Up Handler
+    // ──────────────────────────────────────────────
+    const GOOGLE_BTN_SVG = `<svg viewBox="0 0 24 24" style="width:18px;height:18px"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`;
+
+    async function handleGoogleLogin(expectedRole, statusTarget = 'login', btnId = 'btn-google-login') {
+      const btn = document.getElementById(btnId);
+      const defaultLabel = statusTarget === 'register' ? 'Sign up with Google' : 'Sign in with Google';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Connecting to Google...';
+      }
+
+      showStatusBar(statusTarget, 'loading', 'Opening Google Sign-In...');
+
+      try {
+        const res = await Auth.loginWithGoogle(expectedRole);
+
+        if (res.success) {
+          showStatusBar(statusTarget, 'success', '✅ ' + res.message);
+          showToast(res.message, "success");
+          const urlParams = new URLSearchParams(window.location.search);
+          const redirect = urlParams.get('redirect') || 'index.html';
+          setTimeout(() => window.location.href = redirect, 800);
+        } else {
+          showStatusBar(statusTarget, 'error', '❌ ' + res.message);
+          showToast(res.message, "error");
+        }
+      } catch (err) {
+        showStatusBar(statusTarget, 'error', '❌ ' + err.message);
+        showToast("Google Sign-In Error: " + err.message, "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `${GOOGLE_BTN_SVG} ${defaultLabel}`;
+        }
+      }
+    }
+
+    function handleGoogleRegister() {
+      const selectedRole = document.getElementById('reg-role').value || 'student';
+      return handleGoogleLogin(selectedRole, 'register', 'btn-google-register');
+    }
+
+    // ──────────────────────────────────────────────
+    // Demo Quick Login
+    // ──────────────────────────────────────────────
+    async function fillAndLogin(email, role, statusTarget = 'login') {
+      showStatusBar(statusTarget, 'loading', 'Logging in as demo user...');
+      const res = await Auth.login(email, 'password123', role);
+      if (res.success) {
+        showStatusBar(statusTarget, 'success', '✅ Logged in as ' + res.user.name);
+        showToast("Logged in as " + res.user.name + " (" + res.user.role + ")", "success");
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirect = urlParams.get('redirect') || 'index.html';
+        setTimeout(() => window.location.href = redirect, 600);
+      } else {
+        showStatusBar(statusTarget, 'error', '❌ ' + res.message);
+      }
+    }
+
+    // ──────────────────────────────────────────────
+    // Registration Handler
+    // ──────────────────────────────────────────────
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const role = document.getElementById('reg-role').value;
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const dept = document.getElementById('reg-dept').value;
+      const batch = document.getElementById('reg-batch').value;
+      const password = document.getElementById('reg-pwd').value;
+      const confirmPassword = document.getElementById('reg-pwd-confirm').value;
+      const submitBtn = document.getElementById('reg-submit-btn');
+
+      // Validate password match
+      if (password !== confirmPassword) {
+        showStatusBar('register', 'error', '❌ Passwords do not match!');
+        showToast("Passwords do not match. Please re-enter.", "error");
+        return;
+      }
+
+      // Validate password length
+      if (password.length < 6) {
+        showStatusBar('register', 'error', '❌ Password must be at least 6 characters.');
+        showToast("Password must be at least 6 characters.", "error");
+        return;
+      }
+
+      const origText = submitBtn.textContent;
+      submitBtn.textContent = "Creating account...";
+      submitBtn.disabled = true;
+      showStatusBar('register', 'loading', 'Registering with Firebase Authentication...');
+
+      try {
+        let res;
+        if (role === 'alumni') {
+          res = await Auth.registerAlumni({
+            name, email, department: dept, batch, password,
+            company: document.getElementById('reg-company').value,
+            designation: document.getElementById('reg-designation').value,
+            skills: document.getElementById('reg-skills').value
+          });
+        } else {
+          res = await Auth.registerStudent({ name, email, department: dept, batch, password });
+        }
+
+        if (res.success) {
+          showStatusBar('register', 'success', '🎉 ' + (res.message || 'Registration successful!'));
+          showToast(res.message || "Registration successful! Welcome to AlumnusHub, " + res.user.name, "success");
+          setTimeout(() => window.location.href = "index.html", 1000);
+        } else {
+          showStatusBar('register', 'error', '❌ ' + res.message);
+          showToast(res.message, "error");
+        }
+      } catch (err) {
+        showStatusBar('register', 'error', '❌ ' + err.message);
+        showToast("Registration Error: " + err.message, "error");
+      } finally {
+        submitBtn.textContent = origText;
+        submitBtn.disabled = false;
+      }
+    }
+
+    // ──────────────────────────────────────────────
+    // Password Reset
+    // ──────────────────────────────────────────────
+    function openResetModal(role) {
+      // Pre-fill the email from the login form if available
+      const emailInput = document.getElementById(role + '-id');
+      const resetEmail = document.getElementById('reset-email');
+      if (emailInput && resetEmail) {
+        resetEmail.value = emailInput.value || '';
+      }
+      hideStatusBar('reset');
+      openModal('reset-password-modal');
+    }
+
+    function hideStatusBar(id) {
+      const bar = document.getElementById(id + '-status') || document.getElementById('status-' + id);
+      if (bar) {
+        bar.className = 'auth-status-bar';
+        bar.innerHTML = '';
+      }
+      // Also check for reset-status
+      if (id === 'reset') {
+        const resetBar = document.getElementById('reset-status');
+        if (resetBar) {
+          resetBar.className = 'auth-status-bar';
+          resetBar.innerHTML = '';
+        }
+      }
+    }
+
+    async function handlePasswordReset() {
+      const emailInput = document.getElementById('reset-email');
+      const btn = document.getElementById('btn-send-reset');
+      const statusBar = document.getElementById('reset-status');
+
+      if (!emailInput.value.trim()) {
+        statusBar.className = 'auth-status-bar show error';
+        statusBar.innerHTML = '❌ Please enter your email address.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      statusBar.className = 'auth-status-bar show loading';
+      statusBar.innerHTML = '<span class="spinner"></span> Sending reset link...';
+
+      try {
+        const res = await Auth.resetPassword(emailInput.value.trim());
+        if (res.success) {
+          statusBar.className = 'auth-status-bar show success';
+          statusBar.innerHTML = '✅ ' + res.message;
+          showToast(res.message, "success");
+        } else {
+          statusBar.className = 'auth-status-bar show error';
+          statusBar.innerHTML = '❌ ' + res.message;
+          showToast(res.message, "error");
+        }
+      } catch (err) {
+        statusBar.className = 'auth-status-bar show error';
+        statusBar.innerHTML = '❌ ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Reset Link';
+      }
+    }
+
+    // ──────────────────────────────────────────────
+    // URL Parameter Handling (auto-select tab)
+    // ──────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tab = urlParams.get('tab');
+      const role = urlParams.get('role');
+
+      // If user is already logged in, redirect to home
+      if (Auth.isLoggedIn()) {
+        const redirect = urlParams.get('redirect') || 'index.html';
+        window.location.href = redirect;
+        return;
+      }
+
+      if (tab === 'register') {
+        switchAuthTab('register');
+        if (role === 'alumni' || role === 'student') {
+          toggleRegRole(role);
+        }
+      } else {
+        switchAuthTab('login');
+        if (role === 'admin') {
+          openAdminPortalModal();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

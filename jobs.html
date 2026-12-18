@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni Job & Referral Board | AlumnusHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .job-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+    }
+    .job-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--accent-terracotta);
+    }
+    .job-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .job-tag {
+      background: #f5ede6;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .referral-highlight {
+      background: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #2e7d32;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Primary Navigation -->
+  <nav class="main-navbar">
+    <a href="index.html" class="brand-wrapper">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-info">
+        <span class="brand-name">AlumnusHub</span>
+        <span class="brand-tagline">University Alumni & Mentorship Network</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="events.html" class="nav-link">Events</a></li>
+      <li><a href="mentorship.html" class="nav-link">Mentorship</a></li>
+      <li><a href="directory.html" class="nav-link">Alumni Directory</a></li>
+      <li><a href="jobs.html" class="nav-link active">Job Referrals</a></li>
+      <li><a href="donation.html" class="nav-link">Donate</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+    </ul>
+
+    <div id="nav-user-actions" class="user-profile-menu"></div>
+  </nav>
+
+  <div class="container section">
+    <div class="section-header-center">
+      <h1 class="section-title" style="margin-top: 10px;">Job & Internship Referral Board</h1>
+    </div>
+
+    <!-- Filter & Action Controls -->
+    <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
+      <div style="display: flex; gap: 12px; flex: 1; min-width: 280px; flex-wrap: wrap;">
+        <input type="text" id="job-search" class="form-control" placeholder="Search by role, company, or skill..." style="flex: 1; min-width: 220px;" oninput="filterJobs()">
+        <select id="job-domain-filter" class="form-select" style="width: auto; min-width: 180px;" onchange="filterJobs()">
+          <option value="All">All Domains</option>
+          <option value="Engineering">Engineering & Tech</option>
+          <option value="Cloud">Cloud & Infrastructure</option>
+          <option value="Finance">Finance & Banking</option>
+          <option value="Law">Law & Legal Services</option>
+          <option value="Product">Product Management</option>
+          <option value="Civil Services">Civil Services & Policy</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-primary" onclick="openPostJobModal()">
+          <span>+</span> Post an Alumni Opportunity
+        </button>
+      </div>
+    </div>
+
+    <!-- Referral Jobs Grid -->
+    <div class="card-grid" id="jobs-grid"></div>
+  </div>
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>AlumnusHub</h3>
+          <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 14px;">
+            A centralized, intelligent alumni engagement platform connecting students, alumni, and institutions for mentorship, career referrals, event participation, and institutional development across all disciplines.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="mentorship.html">Find a Mentor</a></li>
+            <li><a href="directory.html">Alumni Network</a></li>
+            <li><a href="jobs.html">Job Referrals</a></li>
+            <li><a href="donation.html">Support Alma Mater</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html?role=student">Student Portal</a></li>
+            <li><a href="login.html?role=alumni">Alumni Portal</a></li>
+            <li><a href="login.html?role=admin">Admin Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Institution</h4>
+          <p style="font-size: 0.88rem; line-height: 1.6; color: #d7ccc8;">
+            Career Guidance & Alumni Affairs Cell<br>
+            University of Allahabad, Prayagraj, UP<br>
+            Email: alumnushub@alumnus.edu
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 AlumnusHub. All rights reserved. University Alumni Association.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Referral Application Modal -->
+  <div id="referral-apply-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <span>🎯</span> Request Alumni Referral
+        </h3>
+        <button class="modal-close-btn" onclick="closeModal('referral-apply-modal')">&times;</button>
+      </div>
+      <form onsubmit="submitReferralApplication(event)">
+        <div class="modal-body" style="padding: 24px;">
+          <input type="hidden" id="ref-job-id">
+          
+          <div style="background: var(--bg-cream); padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 18px;">
+            <div id="ref-job-title" style="font-size: 1.15rem; font-weight: 800; color: var(--primary-dark);"></div>
+            <div id="ref-job-company" style="font-size: 0.88rem; color: var(--accent-terracotta); font-weight: 700;"></div>
+            <div id="ref-job-alumnus" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Your Full Name</label>
+            <input type="text" id="ref-student-name" class="form-control" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label">Degree / Stream</label>
+              <input type="text" id="ref-student-dept" class="form-control" placeholder="e.g. B.Tech, MBA, Law" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Batch / Passing Year</label>
+              <input type="text" id="ref-student-batch" class="form-control" placeholder="e.g. 2026" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Resume Link (Google Drive / GitHub / Portfolio)</label>
+            <input type="url" id="ref-resume-url" class="form-control" placeholder="https://drive.google.com/your-resume-link" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Brief Elevator Pitch to Referrer</label>
+            <textarea id="ref-pitch" class="form-control" rows="3" required placeholder="Highlight 2-3 key accomplishments, projects, or why you are a strong fit for this team..."></textarea>
+          </div>
+
+          <div style="background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 8px; padding: 10px 14px; font-size: 0.82rem; color: #1b5e20;">
+            ✓ The alumni referrer will review your application and submit your internal profile to HR.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" onclick="closeModal('referral-apply-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-ref">Submit Referral Request &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Post New Alumni Opportunity Modal -->
+  <div id="post-job-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Post Internal Opportunity</h3>
+        <button class="modal-close-btn" onclick="closeModal('post-job-modal')">&times;</button>
+      </div>
+      <form onsubmit="handlePostJobSubmit(event)">
+        <div class="modal-body" style="padding: 24px;">
+          <div class="form-group">
+            <label class="form-label">Job Title / Role</label>
+            <input type="text" id="newjob-title" class="form-control" placeholder="e.g. Graduate Trainee SDE, Legal Analyst, APM" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label">Company / Organization</label>
+              <input type="text" id="newjob-company" class="form-control" placeholder="e.g. Google, Tata, Supreme Court" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location / Work Mode</label>
+              <input type="text" id="newjob-location" class="form-control" placeholder="e.g. Bengaluru / Hybrid / Remote" required>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label">Professional Field</label>
+              <select id="newjob-domain" class="form-select">
+                <option value="Engineering & Tech">Engineering & Tech</option>
+                <option value="Cloud & Infrastructure">Cloud & Infrastructure</option>
+                <option value="Finance & Banking">Finance & Banking</option>
+                <option value="Law & Legal Services">Law & Legal Services</option>
+                <option value="Product Management">Product Management</option>
+                <option value="Civil Services & Policy">Civil Services & Policy</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Salary / Compensation</label>
+              <input type="text" id="newjob-salary" class="form-control" placeholder="e.g. ₹18-24 LPA or ₹60k/month" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Required Skills / Keywords (comma-separated)</label>
+            <input type="text" id="newjob-tags" class="form-control" placeholder="e.g. Python, SQL, Constitutional Law, DSA" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role Description & Referral Expectations</label>
+            <textarea id="newjob-desc" class="form-control" rows="3" placeholder="Explain team responsibilities, eligibility, or interview stages..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" onclick="closeModal('post-job-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Opportunity &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Common Auth Guard Modal -->
+  <div id="job-auth-modal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 480px; text-align: center;">
+      <div class="modal-header">
+        <h3 class="modal-title">🔒 Student Login Required</h3>
+        <button class="modal-close-btn" onclick="closeModal('job-auth-modal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 28px 24px;">
+        <div style="font-size: 3rem; margin-bottom: 12px;">🛡️</div>
+        <h3 style="color: var(--primary-dark); margin-bottom: 8px;">Direct Referral Access</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+          Internal employee referrals require an authenticated student account so our alumni mentors can verify your university enrollment before referring you internally.
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <a href="login.html?redirect=jobs.html" class="btn btn-primary" style="flex: 1;">Log In to Apply</a>
+          <a href="login.html?tab=register&redirect=jobs.html" class="btn btn-outline-primary" style="flex: 1;">Create Account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/jobs.js"></script>
+</body>
+</html>
